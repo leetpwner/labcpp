@@ -1,4 +1,4 @@
-![[Pasted image 20261217144458.png]]# КМ 2. Сумма элементов вне диапазона до последнего отрицательного
+![[Pasted image 20261217144458.png]]# КМ 1. Сумма элементов вне диапазона до последнего отрицательного
 
 **Вариант 6 · C++17**
 
@@ -93,7 +93,7 @@ flowchart TD
 Из корня репозитория
 
 ```sh
-cd km2/variant06
-c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/km2-v06
-/tmp/km2-v06 < input.txt
+cd km1/variant06
+c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/km1-v06
+/tmp/km1-v06 < input.txt
 ```
