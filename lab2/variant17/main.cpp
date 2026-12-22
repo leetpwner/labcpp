@@ -1,20 +1,41 @@
 #include <cmath>
-#include <iomanip>
 #include <iostream>
+#include <iomanip>
+using namespace std;
 
-int main() {
+int main()
+{
+    // Входные данные
     double r;
-    std::cout << "Введите радиус окружности: ";
-    if (!(std::cin >> r) || !std::isfinite(r) || r <= 0) {
-        std::cout << "Некорректные данные\n";
-    } else {
-        const double pi = std::acos(-1.0);
-        double area = 0;
-        for (int i = 1; i <= 10; ++i) {
-            const double angle = 2 * pi * i / 55;
-            area += r * r * std::sin(angle) / 2;
+
+    // Выходные данные
+    double square = 0;
+
+    // Промежуточные данные
+    double angle;
+    double chord;
+    double height;
+
+    // Ввод исходных данных
+    cout << "Радиус окружности: ";
+    cin >> r;
+
+    if (!cin || r <= 0 || !isfinite(r))
+        cout << "Некорректные данные\n";
+    else
+    {
+        // Площадь неправильного десятиугольника
+        const double pi = acos(-1.0);
+        for (int i = 1; i <= 10; ++i)
+        {
+            angle = 2 * pi * i / 55;
+            chord = 2 * r * sin(angle / 2);
+            height = r * cos(angle / 2);
+            square += chord * height / 2;
         }
-        std::cout << "Площадь многоугольника: " << std::setprecision(12) << area << '\n';
+
+        // Вывод результатов
+        cout << fixed << setprecision(2) << "Площадь многоугольника = " << square << endl;
     }
     return 0;
 }
