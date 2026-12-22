@@ -1,13 +1,9 @@
 #include <fstream>
 #include <iostream>
 
-const int LIMIT = 100;
-const int CAPACITY = LIMIT * LIMIT / 2;
-const int COUNT = 3;
-
-bool readMatrix(std::ifstream& input, int matrix[][LIMIT], int& rows, int& cols, double& v) {
-    bool valid = (input >> rows >> cols >> v) && rows > 0 && rows <= LIMIT
-                 && cols > 0 && cols <= LIMIT && v > 0;
+bool readMatrix(std::ifstream& input, int matrix[][100], int& rows, int& cols, double& v) {
+    bool valid = (input >> rows >> cols >> v) && rows > 0 && rows <= 100
+                 && cols > 0 && cols <= 100 && v > 0;
     for (int i = 0; valid && i < rows; ++i) {
         for (int j = 0; valid && j < cols; ++j) {
             valid = bool(input >> matrix[i][j]);
@@ -16,14 +12,11 @@ bool readMatrix(std::ifstream& input, int matrix[][LIMIT], int& rows, int& cols,
     return valid;
 }
 
-int makeArray(const int matrix[][LIMIT], int rows, int cols, double v, char name, int result[]) {
-    const int start = name == 'b' ? rows - rows / 2 : 0;
-    const int end = name == 'a' ? rows / 2 : rows;
-    const int width = name == 'c' ? cols / 2 : cols;
-
+int makeArray(const int matrix[][100], int rowBegin, int rowEnd,
+              int colBegin, int colEnd, double v, int result[]) {
     int length = 0;
-    for (int i = start; i < end; ++i) {
-        for (int j = 0; j < width; ++j) {
+    for (int i = rowBegin; i < rowEnd; ++i) {
+        for (int j = colBegin; j < colEnd; ++j) {
             if (matrix[i][j] < -v || matrix[i][j] > v) {
                 result[length++] = matrix[i][j];
             }
@@ -74,18 +67,20 @@ int main(int argc, char* argv[]) {
     } else if (!input) {
         std::cerr << "Ошибка открытия файла.\n";
     } else {
-        const char names[] = "abc";
-        int matrix[LIMIT][LIMIT], arrays[COUNT][CAPACITY];
-        int rows[COUNT], cols[COUNT], length[COUNT];
+        int matrix[100][100], arrays[3][10000];
+        int rows[3], cols[3], length[3];
         double v;
         bool valid = true;
-        for (int k = 0; k < COUNT && valid; ++k) {
+        for (int k = 0; k < 3 && valid; ++k) {
             valid = readMatrix(input, matrix, rows[k], cols[k], v);
             for (int p = 0; p < k && valid; ++p) {
                 valid = rows[k] != rows[p] || cols[k] != cols[p];
             }
             if (valid) {
-                length[k] = makeArray(matrix, rows[k], cols[k], v, names[k], arrays[k]);
+                int rowBegin = k == 1 ? rows[k] - rows[k] / 2 : 0;
+                int rowEnd = k == 0 ? rows[k] / 2 : rows[k];
+                int colEnd = k == 2 ? cols[k] / 2 : cols[k];
+                length[k] = makeArray(matrix, rowBegin, rowEnd, 0, colEnd, v, arrays[k]);
             }
         }
         input.close();
@@ -95,17 +90,17 @@ int main(int argc, char* argv[]) {
         } else if (!valid) {
             output << "Ошибка ввода или совпадение размеров.\n";
         } else {
-            for (int k = 0; k < COUNT; ++k) {
+            for (int k = 0; k < 3; ++k) {
                 if (rows[k] % 2 != 0) {
-                    output << names[k] << ": нечётное число строк.\n";
+                    output << "abc"[k] << ": нечётное число строк.\n";
                 }
                 if (cols[k] % 2 != 0) {
-                    output << names[k] << ": нечётное число столбцов.\n";
+                    output << "abc"[k] << ": нечётное число столбцов.\n";
                 }
-                writeArray(output, names[k], arrays[k], length[k]);
+                writeArray(output, "abc"[k], arrays[k], length[k]);
             }
             if (length[0] && length[1] && length[2]) {
-                for (int k = 1; k < COUNT; ++k) {
+                for (int k = 1; k < 3; ++k) {
                     removeMultiples(arrays[0], length[0], minimum(arrays[k], length[k]));
                     output << (k == 1 ? "После первого удаления " : "После второго удаления ");
                     writeArray(output, 'a', arrays[0], length[0]);
