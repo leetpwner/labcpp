@@ -12,8 +12,8 @@ check_value() {
   local input="$1" expected="$2" tolerance="$3"
   local output series control
   output=$(printf '%s\n' "$input" | /tmp/lab3-series-test)
-  series=$(printf '%s\n' "$output" | awk '/Сумма ряда:/ { print $NF }')
-  control=$(printf '%s\n' "$output" | awk '/Контрольное значение:/ { print $NF }')
+  series=$(printf '%s\n' "$output" | awk '/Сумма ряда +=/ { print $NF }')
+  control=$(printf '%s\n' "$output" | awk '/Контрольная формула =/ { print $NF }')
   if [[ -z "$series" || -z "$control" ]]; then
     echo "FAIL: отсутствует результат для $input"
     exit 1
