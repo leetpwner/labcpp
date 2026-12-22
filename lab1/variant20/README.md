@@ -1,6 +1,6 @@
 # Лабораторная работа № 1. Полукруг и прямоугольный треугольник
 
-**Вариант 17 · C++17**
+**Вариант 20 · C++17**
 
 [Эталонный вариант 1 — круг и эллипс](../variant01/README.md)
 
@@ -82,7 +82,7 @@ flowchart TD
 ## 9. Сборка и запуск
 
 ```sh
-cd lab1/variant17
-c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/lab1
-/tmp/lab1
+cd lab1/variant20
+c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/lab1-v20
+/tmp/lab1-v20
 ```
