@@ -1,6 +1,6 @@
 # Лабораторная работа № 5. Поиск экстремального элемента, удовлетворяющего нескольким условиям
 
-**C++17**
+**Вариант 1 · C++17**
 
 ## 1. Постановка задачи
 
@@ -152,8 +152,8 @@ flowchart TD
 Из корня репозитория выполнить
 
 ```sh
-cd lab05/example
-c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/lab05-example
-/tmp/lab05-example input.txt /tmp/lab05-result.txt
+cd lab05/variant01
+c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/lab05-v01
+/tmp/lab05-v01 input.txt /tmp/lab05-result.txt
 cat /tmp/lab05-result.txt
 ```
