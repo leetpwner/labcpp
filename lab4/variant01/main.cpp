@@ -2,7 +2,7 @@
 #include <cstdio>
 
 int main(int argc, char* argv[]) {
-    const int MAX_SIZE = 10;
+    const int MAX_SIZE = 1 + 1;
     double a[MAX_SIZE], c[MAX_SIZE], b, d;
     int size;
     int status = 1;
@@ -14,7 +14,7 @@ int main(int argc, char* argv[]) {
         std::printf("Невозможно открыть файл '%s' для чтения\n", argv[1]);
     } else {
         // Ввод исходных данных
-        bool valid = std::fscanf(file, "%d", &size) == 1 && size >= 1 && size <= MAX_SIZE;
+        bool valid = std::fscanf(file, "%d", &size) == 1 && size == MAX_SIZE;
         for (int i = 0; valid && i < size; ++i) {
             valid = std::fscanf(file, "%lf", &a[i]) == 1 && std::isfinite(a[i]);
         }
