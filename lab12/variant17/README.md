@@ -228,7 +228,7 @@ flowchart TD
 ## 9. Сборка и запуск
 
 ```sh
-cd lab12
+cd lab12/variant17
 c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp io.cpp matrix.cpp -o /tmp/lab12
 /tmp/lab12 input.txt /tmp/lab12-output.txt
 cat /tmp/lab12-output.txt

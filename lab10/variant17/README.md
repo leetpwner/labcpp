@@ -210,7 +210,7 @@ flowchart TD
 ## 9. Сборка и запуск
 
 ```sh
-cd lab10
+cd lab10/variant17
 c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/lab10
 /tmp/lab10 input.txt /tmp/lab10-output.txt
 cat /tmp/lab10-output.txt

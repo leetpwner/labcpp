@@ -1,6 +1,6 @@
 # КМ 2. Строки матрицы с отрицательной суммой
 
-**C++17**
+**Вариант 17 · C++17**
 
 ## 1. Постановка задачи
 
@@ -219,7 +219,7 @@ flowchart TD
 В [main.cpp](main.cpp) функции `readData` и `writeResult` только объявлены. Проверка компиляции из корня проекта
 
 ```sh
-cd km2
+cd km2/variant17
 c++ -std=c++17 -Wall -Wextra -Wpedantic -c main.cpp -o /tmp/km2.o
 ```
 

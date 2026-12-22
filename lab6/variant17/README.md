@@ -248,7 +248,7 @@ flowchart TD
 ## 9. Сборка и запуск
 
 ```sh
-cd lab6
+cd lab6/variant17
 c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/lab6
 /tmp/lab6 ordered.txt /tmp/lab6-ordered-result.txt
 /tmp/lab6 unordered.txt /tmp/lab6-unordered-result.txt

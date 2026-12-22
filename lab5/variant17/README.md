@@ -101,7 +101,7 @@ flowchart TD
 ## 9. Сборка и запуск
 
 ```sh
-cd lab5
+cd lab5/variant17
 c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/lab5
 /tmp/lab5 before-negative.txt /tmp/lab5-before-negative-result.txt
 /tmp/lab5 no-negative.txt /tmp/lab5-no-negative-result.txt

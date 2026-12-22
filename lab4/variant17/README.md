@@ -246,7 +246,7 @@ flowchart TD
 ## 9. Сборка и запуск
 
 ```sh
-cd lab4
+cd lab4/variant17
 c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/lab4
 /tmp/lab4 odd.txt /tmp/lab4-odd-result.txt
 /tmp/lab4 even.txt /tmp/lab4-even-result.txt

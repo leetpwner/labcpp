@@ -1,6 +1,6 @@
 # КМ 1. Подсчёт элементов массива
 
-**C++17**
+**Вариант 17 · C++17**
 
 ## 1. Постановка задачи
 
@@ -102,7 +102,7 @@ flowchart TD
 ## 9. Сборка и запуск
 
 ```sh
-cd km1
+cd km1/variant17
 c++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/km1
 /tmp/km1 < input.txt
 ```
