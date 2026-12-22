@@ -1,7 +1,6 @@
 #include <cstdio>
 
 const int MAX_SIZE = 100;
-const int COUNT = 3;
 
 bool readMatrix(FILE* input, int matrix[][MAX_SIZE], int& n, int& low, int& high) {
     bool valid = fscanf(input, "%d%d%d", &n, &low, &high) == 3
@@ -51,9 +50,8 @@ long long belowSecondary(const int matrix[][MAX_SIZE], int n, int low, int high)
 }
 
 int main(int argc, char* argv[]) {
-    int matrix[COUNT][MAX_SIZE][MAX_SIZE];
-    int size[COUNT], low[COUNT], high[COUNT];
-    const char names[] = "abc";
+    int matrix[3][MAX_SIZE][MAX_SIZE];
+    int size[3], low[3], high[3];
     int status = 1;
 
     FILE* input = argc == 3 ? fopen(argv[1], "r") : nullptr;
@@ -63,7 +61,7 @@ int main(int argc, char* argv[]) {
         fprintf(stderr, "Не удалось открыть входной файл.\n");
     } else {
         bool valid = true;
-        for (int k = 0; k < COUNT && valid; ++k) {
+        for (int k = 0; k < 3 && valid; ++k) {
             valid = readMatrix(input, matrix[k], size[k], low[k], high[k]);
         }
         fclose(input);
@@ -76,14 +74,14 @@ int main(int argc, char* argv[]) {
             } else if (size[0] == size[1] || size[0] == size[2] || size[1] == size[2]) {
                 fprintf(output, "Размеры матриц должны быть разными.\n");
             } else {
-                long long sum[COUNT];
+                long long sum[3];
                 long long maximum = 0;
                 int winners = 0;
-                for (int k = 0; k < COUNT; ++k) {
+                for (int k = 0; k < 3; ++k) {
                     const long long first = belowMain(matrix[k], size[k], low[k], high[k]);
                     const long long second = belowSecondary(matrix[k], size[k], low[k], high[k]);
                     sum[k] = first + second;
-                    fprintf(output, "%c (%d x %d), [%d, %d]\n", names[k], size[k],
+                    fprintf(output, "%c (%d x %d), [%d, %d]\n", "abc"[k], size[k],
                             size[k], low[k], high[k]);
                     writeMatrix(output, matrix[k], size[k]);
                     fprintf(output, "Под главной: %lld\nПод побочной: %lld\nСумма: %lld\n\n",
@@ -97,9 +95,9 @@ int main(int argc, char* argv[]) {
                 }
                 fprintf(output, "Максимальная сумма: %lld\n", maximum);
                 fprintf(output, "%s", winners == 1 ? "Матрица:" : "Максимумы совпадают у матриц:");
-                for (int k = 0; k < COUNT; ++k) {
+                for (int k = 0; k < 3; ++k) {
                     if (sum[k] == maximum) {
-                        fprintf(output, " %c", names[k]);
+                        fprintf(output, " %c", "abc"[k]);
                     }
                 }
                 fprintf(output, "\n");

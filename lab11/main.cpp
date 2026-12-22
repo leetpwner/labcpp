@@ -3,9 +3,6 @@
 #include <iomanip>
 #include <iostream>
 
-using Function = double (*)(double);
-const int MAX_STEPS = 100;
-
 double f17(double x) {
     return std::sqrt(std::log(7.9) + std::exp(-x) - x * x / 11) - x;
 }
@@ -22,20 +19,20 @@ double derivative19(double x) {
     return (-x / 2 - 4 * std::exp(-x - 1.5)) / (2 * (f19(x) + x)) - 1;
 }
 
-double iterate(Function f, double a, double b, double eps) {
+double iterate(double (*f)(double), double a, double b, double eps) {
     double x = (a + b) / 2;
-    for (int i = 0; i < MAX_STEPS && std::abs(f(x)) > eps; ++i) {
+    for (int i = 0; i < 100 && std::abs(f(x)) > eps; ++i) {
         x += f(x) / 2;
     }
     return x;
 }
 
-double secant(Function f, double a, double b, double eps) {
+double secant(double (*f)(double), double a, double b, double eps) {
     double previous = a;
     double x = b;
     double previousValue = f(previous);
     double value = f(x);
-    for (int i = 0; i < MAX_STEPS && std::abs(value) > eps; ++i) {
+    for (int i = 0; i < 100 && std::abs(value) > eps; ++i) {
         const double difference = value - previousValue;
         if (difference == 0) {
             break;
@@ -49,15 +46,15 @@ double secant(Function f, double a, double b, double eps) {
     return x;
 }
 
-double newton(Function f, Function derivative, double b, double eps) {
+double newton(double (*f)(double), double (*derivative)(double), double b, double eps) {
     double x = b;
-    for (int i = 0; i < MAX_STEPS && std::abs(f(x)) > eps; ++i) {
+    for (int i = 0; i < 100 && std::abs(f(x)) > eps; ++i) {
         x -= f(x) / derivative(x);
     }
     return x;
 }
 
-void printRoot(const char name[], Function f, double x, double a, double b, double eps) {
+void printRoot(const char name[], double (*f)(double), double x, double a, double b, double eps) {
     std::cout << name;
     if (x >= a && x <= b && std::abs(f(x)) <= eps) {
         std::cout << std::fixed << " x = " << x
@@ -67,7 +64,7 @@ void printRoot(const char name[], Function f, double x, double a, double b, doub
     }
 }
 
-void solve(Function f, Function derivative, double a, double b, double eps) {
+void solve(double (*f)(double), double (*derivative)(double), double a, double b, double eps) {
     if (a > b || f(a) < 0 || f(b) > 0) {
         std::cout << "На отрезке нет корня.\n";
     } else {

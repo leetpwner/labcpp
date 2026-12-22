@@ -2,7 +2,6 @@
 #include <cstdio>
 
 int main() {
-    const int maxSteps = 100000;
     long double x, eps;
     std::printf("Введите x и точность: ");
     if (std::scanf("%Lf %Lf", &x, &eps) != 2 || !std::isfinite(x) ||
@@ -12,7 +11,7 @@ int main() {
         long double sum = 0;
         long double term = x / 6;
         bool finished = false;
-        for (int i = 1; i <= maxSteps && !finished && std::isfinite(term); ++i) {
+        for (int i = 1; i <= 100000 && !finished && std::isfinite(term); ++i) {
             sum += term;
             const long double next = -term * x * x / ((2 * i + 2LL) * (2 * i + 3LL));
             finished = std::abs(next) < eps && std::abs(next) <= std::abs(term);
