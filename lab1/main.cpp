@@ -1,27 +1,38 @@
-#include <algorithm>
 #include <cmath>
 #include <iostream>
+using namespace std;
 
-int main() {
-    double a, b, x1, r, x2;
-    std::cout << "Введите a, b, x1, r, x2: ";
-    if (!(std::cin >> a >> b >> x1 >> r >> x2) || a <= 0 || b <= 0 || r <= 0) {
-        std::cout << "Некорректные данные\n";
-    } else {
-        const double offset = x1 - x2;
-        const bool fits = std::hypot(offset, b) <= r && std::abs(offset + a) <= r;
-        const double left = std::max(offset, -r);
-        const double right = std::min(offset + a, r);
-        std::cout << "Прямоугольный треугольник " << (fits ? "" : "не ")
-                  << "помещается в полукруг\n";
+int main()
+{
+    // Входные данные
+    double a, b, x1; // Катеты и абсцисса вершины прямого угла
+    double r, x2;    // Радиус и абсцисса центра полукруга
 
-        if (left < right) {
-            std::cout << "Фигуры пересекаются\n";
-        } else if (left == right) {
-            std::cout << "Фигуры касаются\n";
-        } else {
-            std::cout << "Фигуры не имеют общих точек\n";
-        }
+    // Ввод исходных данных
+    cout << "Введите катеты и абсциссу вершины прямого угла (a, b, x1): ";
+    cin >> a >> b >> x1;
+    cout << "Введите радиус и абсциссу центра полукруга (r, x2): ";
+    cin >> r >> x2;
+
+    if (!cin || a <= 0 || b <= 0 || r <= 0)
+        cout << "Некорректные данные\n";
+    else
+    {
+        double d = x1 - x2;
+
+        // Проверка верхней и правой вершин треугольника
+        if (hypot(d, b) <= r && abs(d + a) <= r)
+            cout << "Прямоугольный треугольник помещается в полукруг\n";
+        else
+            cout << "Прямоугольный треугольник не помещается в полукруг\n";
+
+        // Сравнение основания треугольника с диаметром
+        if (d == r || d + a == -r)
+            cout << "Фигуры касаются\n";
+        else if (d < r && d + a > -r)
+            cout << "Фигуры пересекаются\n";
+        else
+            cout << "Фигуры не имеют общих точек\n";
     }
     return 0;
 }
